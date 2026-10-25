@@ -1,0 +1,141 @@
+.calendar-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.calendar-host,
+.calendar-host .fc,
+.calendar-host .fc-view-harness,
+.calendar-host .fc-scrollgrid,
+.calendar-host .fc-col-header,
+.calendar-host .fc-timegrid-body,
+.calendar-host .fc-timegrid-cols table {
+  width: 100% !important;
+  min-width: 0 !important;
+  table-layout: fixed;
+}
+
+.calendar-host {
+  height: 100%;
+}
+
+.schedule-page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 78px);
+  min-height: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.schedule-page .planner {
+  display: flex;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+}
+
+.planner-tools {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 2px 8px;
+}
+
+.planner-tools .notice {
+  flex: 1;
+  margin: 0;
+}
+
+.auth-action {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.schedule-page .calendar-scroll,
+.schedule-page .calendar-host {
+  min-height: 0;
+  height: 100%;
+}
+
+.schedule-page .calendar-scroll {
+  flex: 1;
+}
+
+.clear-schedule {
+  padding: 8px 10px;
+  color: #aabbb0;
+}
+
+.calendar-host .fc .fc-col-header-cell-cushion {
+  padding: 6px 2px;
+  font-size: 0.8rem;
+}
+
+.calendar-event {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-size: 0.7rem;
+  line-height: 1.15;
+}
+
+.calendar-event strong,
+.calendar-event span,
+.calendar-event small {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 520px) {
+  .schedule-page {
+    height: calc(100dvh - 128px);
+    padding: 8px;
+  }
+
+  .clear-schedule {
+    padding: 8px;
+    font-size: 0;
+  }
+
+  .clear-schedule svg {
+    width: 18px;
+    height: 18px;
+  }
+  .calendar-host .fc .fc-timegrid-axis {
+    width: 38px !important;
+  }
+
+  .calendar-host .fc .fc-timegrid-slot-label,
+  .calendar-host .fc .fc-col-header-cell-cushion {
+    font-size: 0.62rem;
+  }
+
+  .calendar-event {
+    padding: 2px;
+    font-size: 0.56rem;
+  }
+
+  .calendar-event small {
+    display: none;
+  }
+}
+
+@media (min-width: 521px) and (max-width: 850px) {
+  .schedule-page {
+    height: calc(100dvh - 128px);
+  }
+}

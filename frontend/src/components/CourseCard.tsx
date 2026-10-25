@@ -1,0 +1,7 @@
+import { Plus, X, User, Clock } from 'lucide-react';
+import { formatTimes } from '../schedule';
+import type { ScheduleItem } from '../types';
+export default function CourseCard({ item, selected, conflict, disabled, onToggle }: { item: ScheduleItem; selected: boolean; conflict: boolean; disabled: boolean; onToggle: (item: ScheduleItem) => void }) {
+ const professor=item.professors.length ? item.professors.join(', ') : 'Docente não informado';
+ return <article className={`course-card ${selected ? 'is-selected' : ''} ${conflict ? 'is-conflict' : ''}`}><div className="course-head"><div><p>{item.code} · Turma {item.classCode}</p><h3>{item.name}</h3></div>{item.seats !== null && <span className="badge">{item.seats} vagas</span>}</div><p className="course-detail"><User size={16}/>{professor}</p><p className="course-detail"><Clock size={16}/>{formatTimes(item)}</p><div className="course-tags">{item.modality && <span className="badge">{item.modality}</span>}{conflict && <span className="badge badge-error">{selected ? 'Conflito na grade' : 'Conflita com a grade'}</span>}</div><button className={selected ? 'button button-secondary course-action' : 'button button-primary course-action'} disabled={disabled || (!selected && conflict)} onClick={() => onToggle(item)}>{selected ? <X size={16}/> : <Plus size={16}/>} {selected ? 'Remover da grade' : conflict ? 'Conflito - bloqueado' : 'Adicionar à grade'}</button></article>;
+}

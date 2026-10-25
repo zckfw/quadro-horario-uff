@@ -1,0 +1,136 @@
+.auth-gate {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 0, #18352d 0, #0b100e 55%);
+}
+
+.auth-card {
+  display: grid;
+  width: min(430px, 100%);
+  gap: 16px;
+  padding: 30px;
+  border: 1px solid #2c3c33;
+  border-radius: 14px;
+  background: #111914;
+}
+
+.auth-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #050907c9;
+}
+
+.auth-card {
+  position: relative;
+}
+
+.auth-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #aabbb0;
+  cursor: pointer;
+}
+
+.course-scope {
+  margin: 0 0 10px;
+  color: #aabbb0;
+  font-size: 12px;
+}
+
+.course-scope strong {
+  color: #6ee7cf;
+}
+
+.catalog-warm-status {
+  display: block;
+  margin-top: 14px;
+  color: #6ee7cf;
+  font-size: 12px;
+}
+
+.auth-card > small {
+  color: #6ee7cf;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.auth-card h1,
+.auth-card p {
+  margin: 0;
+}
+
+.auth-card p,
+.search-hint {
+  color: #aabbb0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.catalog-progress {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #33443a;
+  border-radius: 8px;
+  color: #b8c9c0;
+  font-size: 12px;
+}
+
+.catalog-progress span:last-child {
+  color: #6ee7cf;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination-item > span {
+  padding: 0 3px;
+  color: #9eb0a5;
+}
+
+.pagination button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+.advanced-grid-single {
+  grid-template-columns: minmax(220px, 360px) 1fr;
+  align-items: end;
+}
+
+.advanced-grid-single .search-hint {
+  margin: 0 0 9px;
+}
+
+@media (max-width: 520px) {
+  .auth-card {
+    padding: 22px;
+  }
+
+  .advanced-grid-single {
+    grid-template-columns: 1fr;
+  }
+
+  .advanced-grid-single .search-hint {
+    margin: 0;
+  }
+}

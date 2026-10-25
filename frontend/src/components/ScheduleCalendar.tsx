@@ -1,0 +1,9 @@
+import FullCalendar, { type EventDisplayInfo } from '@fullcalendar/react';
+import ptBrLocale from '@fullcalendar/react/locales/pt-br';
+import timeGridPlugin from '@fullcalendar/react/timegrid';
+import monarchThemePlugin from '@fullcalendar/react/themes/monarch';
+import { useMemo } from 'react';
+import { toCalendarEvents, type CalendarEventDetails } from '../schedule';
+import type { ScheduleItem } from '../types';
+function EventContent({info,onRemove}:{info:EventDisplayInfo;onRemove?: (id:string)=>void}){const {item} = info.event.extendedProps as CalendarEventDetails;return <button className="calendar-event" onClick={()=>onRemove?.(item.id)}><strong>{item.name}</strong><span>{item.classCode} · {info.timeText}</span>{item.professors.length>0&&<small>{item.professors.join(', ')}</small>}</button>}
+export default function ScheduleCalendar({selected,conflictIds,onRemove}:{selected:ScheduleItem[];conflictIds:Set<string>;onRemove?:(id:string)=>void}){const events=useMemo(()=>toCalendarEvents(selected,conflictIds),[selected,conflictIds]);const saturday=selected.some(item=>item.meetings.some(meeting=>meeting.day==='sabado'));const selectionKey=selected.map(item=>item.id).join(':');return <div className="calendar-scroll"><div className="calendar-host"><FullCalendar key={`${selectionKey}-${saturday}`} plugins={[monarchThemePlugin,timeGridPlugin]} locale={ptBrLocale} colorScheme="dark" initialView="timeGridWeek" initialDate="2026-01-05" firstDay={1} hiddenDays={saturday?[0]:[0,6]} headerToolbar={false} allDaySlot={false} slotMinTime="06:00:00" slotMaxTime="22:00:00" slotDuration="01:00:00" dayHeaderFormat={{weekday:'short'}} height="100%" slotEventOverlap={false} expandRows editable={false} events={events} eventContent={info=><EventContent info={info} onRemove={onRemove}/>} /></div></div>}
